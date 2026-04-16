@@ -1,0 +1,23 @@
+
+const express = require("express");
+const router = express.Router();
+const auth = require("../middlewares/authMiddleware");
+
+
+
+
+
+const {
+  getTodos,
+  createTodo,
+  updateTodo,
+  deleteTodo,
+} = require("../controllers/todoController");
+
+// all routes protected
+router.get("/", auth, getTodos);
+router.post("/", auth, createTodo);
+router.put("/:id", auth, updateTodo);
+router.delete("/:id", auth, deleteTodo);
+
+module.exports = router;
